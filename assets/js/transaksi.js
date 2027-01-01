@@ -1,0 +1,68 @@
+// ====================================================
+// transaksi.js - logika form transaksi multi-item
+// (variabel daftarObat & barisLama dikirim dari transaksi.php)
+// ====================================================
+
+// ----- Fungsi bantu -----
+function formatRupiah(angka) {
+  return "Rp " + Number(angka).toLocaleString("id-ID");
+}
+
+function cariObat(id) {
+  for (var i = 0; i < daftarObat.length; i++) {
+    if (String(daftarObat[i].id_obat) === String(id)) {
+      return daftarObat[i];
+    }
+  }
+  return null;
+}
+
+// ----- Langkah 3: baris item obat (tambah/hapus menyusul di commit 3) -----
+function isiOpsi(select, idTerpilih) {
+  var kosong = document.createElement("option");
+  kosong.value = "";
+  kosong.textContent = "-- Pilih obat --";
+  select.appendChild(kosong);
+
+  daftarObat.forEach(function (o) {
+    var opt = document.createElement("option");
+    opt.value = o.id_obat;
+    opt.textContent = o.kode_obat + " - " + o.nama_obat + " (" + o.satuan + ")";
+    if (Number(o.stok) === 0) {
+      opt.disabled = true;
+      opt.textContent += " - STOK HABIS";
+    }
+    if (String(o.id_obat) === String(idTerpilih)) {
+      opt.selected = true;
+    }
+    select.appendChild(opt);
+  });
+}
+
+function tambahBaris(idObat, jumlah) {
+  var tr = document.createElement("tr");
+  tr.innerHTML =
+    '<td><select name="id_obat[]" class="pilih-obat" onchange="hitungTotal()"></select></td>' +
+    '<td class="harga">Rp 0</td>' +
+    '<td class="stok">-</td>' +
+    '<td><input type="number" name="jumlah[]" class="input-jumlah" min="1" value="' + (jumlah || 1) + '" oninput="hitungTotal()"></td>' +
+    '<td class="subtotal">Rp 0</td>';
+
+  isiOpsi(tr.querySelector(".pilih-obat"), idObat);
+  document.getElementById("body-item").appendChild(tr);
+  hitungTotal();
+}
+
+// ----- Langkah 5: hitung subtotal & total otomatis (diisi di commit 4) -----
+function hitungTotal() {}
+
+// ----- Saat halaman dibuka: tampilkan 1 baris kosong (atau isi ulang input lama) -----
+window.onload = function () {
+  if (barisLama.length > 0) {
+    barisLama.forEach(function (b) {
+      tambahBaris(b.id_obat, b.jumlah);
+    });
+  } else {
+    tambahBaris();
+  }
+};
