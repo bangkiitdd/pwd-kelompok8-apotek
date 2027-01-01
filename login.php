@@ -12,7 +12,9 @@
     <h2>Apotek Medika</h2>
     <p class="sub">Silakan login untuk melanjutkan</p>
 
-    <form method="POST" action="" id="form-login">
+    <div id="pesan-js" class="alert alert-error" style="display:none;"></div>
+
+    <form method="POST" action="" id="form-login" onsubmit="return validasiLogin()">
       <label for="username">Username</label>
       <input type="text" id="username" name="username" placeholder="Masukkan username">
 
@@ -23,5 +25,6 @@
     </form>
   </div>
 
+    <script src="assets/js/login.js"></script>
 </body>
 </html>
