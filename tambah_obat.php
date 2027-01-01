@@ -20,7 +20,8 @@ include 'includes/header.php';
 <body>
     <h2>Tambah Obat</h2> 
 
-    <form method="POST" action="" class="form-obat"> 
+    <div id="pesan-js" class="alert alert-error" style="display:none;"></div> 
+    <form method="POST" action="" class="form-obat" novalidate onsubmit="return validasiFormObat()">
 
     <label for="kode_obat">Kode Obat</label> 
     <input type="text" id="kode_obat" name="kode_obat" maxlength="20" placeholder="Contoh: OBT009" 
@@ -62,6 +63,7 @@ include 'includes/header.php';
     </div> 
 </form>
 
+<script src="assets/js/obat.js"></script> 
 <?php include 'includes/footer.php'; ?>
 
 </body>
