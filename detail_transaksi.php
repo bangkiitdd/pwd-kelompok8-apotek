@@ -38,7 +38,48 @@ include 'includes/header.php';
 
   <h2>Detail Transaksi #<?= $info['id_transaksi'] ?></h2>
 
-  <p>Transaksi ini memiliki <?= count($items) ?> item obat.</p>
+    <?php if (isset($_GET['sukses'])): ?>
+    <div class="alert alert-sukses">Transaksi berhasil disimpan.</div>
+  <?php endif; ?>
+
+  <p><strong>Tanggal:</strong> <?= date('d-m-Y H:i', strtotime($info['tanggal_transaksi'])) ?></p>
+  <p><strong>Petugas:</strong> <?= htmlspecialchars($info['petugas']) ?></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Kode</th>
+        <th>Nama Obat</th>
+        <th>Satuan</th>
+        <th>Harga</th>
+        <th>Jumlah</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php $no = 1; foreach ($items as $item): ?>
+        <tr>
+          <td><?= $no++ ?></td>
+          <td><?= htmlspecialchars($item['kode_obat']) ?></td>
+          <td><?= htmlspecialchars($item['nama_obat']) ?></td>
+          <td><?= htmlspecialchars($item['satuan']) ?></td>
+          <td>Rp <?= number_format($item['harga_jual'], 0, ',', '.') ?></td>
+          <td><?= $item['jumlah'] ?></td>
+          <td>Rp <?= number_format($item['subtotal'], 0, ',', '.') ?></td>
+        </tr>
+      <?php endforeach; ?>
+      <tr>
+        <td colspan="6"><strong>TOTAL</strong></td>
+        <td><strong>Rp <?= number_format($info['total'], 0, ',', '.') ?></strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <a href="riwayat.php" class="btn btn-utama">Kembali ke Riwayat</a>
+    <a href="transaksi.php" class="btn btn-sukses">+ Transaksi Baru</a>
+  </p>
 
 <?php endif; ?>
 
