@@ -1,10 +1,47 @@
 <?php 
 include 'cek_login.php'; 
 include 'config/koneksi.php'; 
+include 'includes/fungsi_obat.php'; 
 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); 
+
+$error = ""; 
 $data  = ['kode_obat' => '', 'nama_obat' => '', 'satuan' => '', 'kategori' => 
 '', 'harga_jual' => '', 'stok' => '']; 
 
+// ===== PROSES SIMPAN ===== 
+if (isset($_POST['simpan'])) { 
+    foreach ($data as $kolom => $nilai) { 
+        $data[$kolom] = trim($_POST[$kolom] ?? ''); 
+    }
+
+    $error = validasi_obat($data); 
+
+    if ($error == "") { 
+        try { 
+            $stmt = mysqli_prepare($koneksi, "INSERT INTO obat (kode_obat, 
+              nama_obat, satuan, kategori, harga_jual, stok) VALUES (?, ?, ?, ?, ?, ?)"); 
+            $harga = (int)$data['harga_jual']; 
+            $stok  = (int)$data['stok']; 
+            mysqli_stmt_bind_param($stmt, "ssssii", $data['kode_obat'], 
+              $data['nama_obat'], $data['satuan'], $data['kategori'], $harga, $stok); 
+            mysqli_stmt_execute($stmt); 
+
+            $_SESSION['flash'] = ['tipe' => 'sukses', 'teks' => 'Obat "' . $data['nama_obat'] . '" berhasil ditambahkan.']; 
+            header("Location: obat.php"); 
+            exit; 
+
+        } catch (mysqli_sql_exception $e) { 
+            if ($e->getCode() == 1062) { 
+                $error = "Kode obat \"" . $data['kode_obat'] . "\" sudah dipakai obat lain."; 
+            } else { 
+                $_SESSION['flash'] = ['tipe' => 'gagal', 'teks' => 'Gagal menyimpan data obat. Silakan coba lagi.']; 
+                header("Location: obat.php"); 
+                exit; 
+            } 
+        } 
+    } 
+}
 $judul = "Tambah Obat"; 
 include 'includes/header.php'; 
 ?>
@@ -19,6 +56,10 @@ include 'includes/header.php';
 </head>
 <body>
     <h2>Tambah Obat</h2> 
+
+    <?php if ($error != ""): ?> 
+        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div> 
+    <?php endif; ?>
 
     <div id="pesan-js" class="alert alert-error" style="display:none;"></div> 
     <form method="POST" action="" class="form-obat" novalidate onsubmit="return validasiFormObat()">

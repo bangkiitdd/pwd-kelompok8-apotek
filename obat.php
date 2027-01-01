@@ -2,6 +2,9 @@
 include 'cek_login.php'; 
 include 'config/koneksi.php'; 
 
+$flash = $_SESSION['flash'] ?? null; 
+unset($_SESSION['flash']);
+
 $hasil = mysqli_query($koneksi, "SELECT id_obat, kode_obat, nama_obat, 
 kategori, satuan, harga_jual, stok FROM obat ORDER BY nama_obat"); 
 
@@ -19,6 +22,12 @@ include 'includes/header.php';
 </head>
 <body>
     <h2>Data Master Obat</h2> 
+
+    <?php if ($flash): ?> 
+        <div class="alert alert-<?= $flash['tipe'] == 'sukses' ? 'sukses' : 'error' ?>"> 
+            <?= htmlspecialchars($flash['teks']) ?> 
+        </div> 
+    <?php endif; ?>
 
     <div class="toolbar">
         <a href="tambah_obat.php" class="btn btn-sukses">+ Tambah Obat</a> 
