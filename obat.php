@@ -15,9 +15,15 @@ include 'includes/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Master Obat</title>
+    <link rel="stylesheet" href="assets/css/obat.css">
 </head>
 <body>
     <h2>Data Master Obat</h2> 
+
+    <div class="toolbar">
+        <a href="tambah_obat.php" class="btn btn-sukses">+ Tambah Obat</a> 
+        <span class="info-jumlah">Total: <?= mysqli_num_rows($hasil) ?> obat</span> 
+    </div>
 
     <table> 
         <thead> 
@@ -29,11 +35,12 @@ include 'includes/header.php';
                 <th>Satuan</th> 
                 <th>Harga</th> 
                 <th>Stok</th> 
+                <th>Aksi</th> 
             </tr> 
         </thead> 
         <tbody> 
             <?php if (mysqli_num_rows($hasil) == 0): ?> 
-                <tr><td colspan="7">Belum ada data obat.</td></tr> 
+                <tr><td colspan="8">Belum ada data obat.</td></tr> 
             <?php else: ?> 
                 <?php $no = 1; while ($row = mysqli_fetch_assoc($hasil)): ?> 
                     <tr> 
@@ -42,8 +49,15 @@ include 'includes/header.php';
                         <td><?= htmlspecialchars($row['nama_obat']) ?></td> 
                         <td><?= htmlspecialchars($row['kategori'] ?? '-') ?></td> 
                         <td><?= htmlspecialchars($row['satuan']) ?></td> 
-                        <td>Rp <?= number_format($row['harga_jual'], 0, ',', '.') ?></td> 
-                        <td><?= $row['stok'] ?></td> 
+                        <td class="kolom-angka">Rp <?= number_format($row['harga_jual'], 0, ',', '.') ?></td> 
+                        <td class="kolom-angka <?= $row['stok'] <= 10 ? 'stok-menipis' : '' ?>"><?= $row['stok'] ?></td> 
+                        <td class="aksi"> 
+                            <a href="edit_obat.php?id_obat=<?= $row['id_obat'] ?>" class="btn btn-ubah btn-kecil">Ubah</a> 
+                            <form method="POST" action="hapus_obat.php" class="form-inline"> 
+                                <input type="hidden" name="id_obat" value="<?= $row['id_obat'] ?>"> 
+                                <button type="submit" class="btn btn-bahaya btn-kecil">Hapus</button> 
+                            </form> 
+                        </td>
                     </tr> 
                 <?php endwhile; ?> 
             <?php endif; ?> 
