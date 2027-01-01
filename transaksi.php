@@ -19,7 +19,10 @@ include 'includes/header.php';
 
 <h2>Transaksi Baru</h2>
 
-<form method="POST" action="" id="form-transaksi">
+
+<div id="pesan-js" class="alert alert-error" style="display:none;"></div>
+
+<form method="POST" action="" id="form-transaksi" onsubmit="return validasiTransaksi()">
 
   <label for="tanggal">Tanggal Transaksi</label>
   <input type="date" id="tanggal" name="tanggal" value="<?= htmlspecialchars($tanggal_form) ?>">

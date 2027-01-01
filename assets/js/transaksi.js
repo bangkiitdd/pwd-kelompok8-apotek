@@ -83,6 +83,43 @@ function hitungTotal() {
   document.getElementById("total-tampil").textContent = formatRupiah(total);
 }
 
+// ----- Langkah 6: validasi sebelum form dikirim -----
+function tampilPesan(teks) {
+  var pesan = document.getElementById("pesan-js");
+  pesan.style.display = "block";
+  pesan.textContent = teks;
+  window.scrollTo(0, 0);
+  return false;
+}
+
+function validasiTransaksi() {
+  var baris = document.querySelectorAll("#body-item tr");
+
+  if (baris.length === 0) {
+    return tampilPesan("Tambahkan minimal 1 item obat!");
+  }
+
+  for (var i = 0; i < baris.length; i++) {
+    var id     = baris[i].querySelector(".pilih-obat").value;
+    var jumlah = parseInt(baris[i].querySelector(".input-jumlah").value);
+    var nomor  = i + 1;
+
+    if (id === "") {
+      return tampilPesan("Baris " + nomor + ": pilih obat terlebih dahulu!");
+    }
+    if (isNaN(jumlah) || jumlah <= 0) {
+      return tampilPesan("Baris " + nomor + ": jumlah harus diisi dan lebih dari 0!");
+    }
+    if (jumlah > Number(cariObat(id).stok)) {
+      return tampilPesan("Baris " + nomor + ": jumlah melebihi stok yang tersedia!");
+    }
+  }
+
+  document.getElementById("pesan-js").style.display = "none";
+  return true;
+}
+
+
 // ----- Saat halaman dibuka: tampilkan 1 baris kosong (atau isi ulang input lama) -----
 window.onload = function () {
   if (barisLama.length > 0) {
