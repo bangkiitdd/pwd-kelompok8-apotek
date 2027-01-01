@@ -43,6 +43,8 @@ include 'includes/header.php';
   </table>
   
   <p><button type="button" class="btn btn-sukses" onclick="tambahBaris()">+ Tambah Item</button></p>
+  
+  <h3>Total: <span id="total-tampil">Rp 0</span></h3>
 
   <button type="submit" name="simpan" class="btn btn-utama">Simpan Transaksi</button>
   <a href="riwayat.php" class="btn btn-bahaya">Batal</a>

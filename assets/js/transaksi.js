@@ -60,8 +60,28 @@ function hapusBaris(tombol) {
   hitungTotal();
 }
 
-// ----- Langkah 5: hitung subtotal & total otomatis (diisi di commit 4) -----
-function hitungTotal() {}
+// ----- Langkah 5: hitung subtotal & total otomatis -----
+function hitungTotal() {
+  var baris = document.querySelectorAll("#body-item tr");
+  var total = 0;
+
+  baris.forEach(function (tr) {
+    var id     = tr.querySelector(".pilih-obat").value;
+    var jumlah = parseInt(tr.querySelector(".input-jumlah").value) || 0;
+    var obat   = cariObat(id);
+
+    var harga    = obat ? Number(obat.harga_jual) : 0;
+    var subtotal = harga * jumlah;
+
+    tr.querySelector(".harga").textContent    = formatRupiah(harga);
+    tr.querySelector(".stok").textContent     = obat ? obat.stok : "-";
+    tr.querySelector(".subtotal").textContent = formatRupiah(subtotal);
+
+    total += subtotal;
+  });
+
+  document.getElementById("total-tampil").textContent = formatRupiah(total);
+}
 
 // ----- Saat halaman dibuka: tampilkan 1 baris kosong (atau isi ulang input lama) -----
 window.onload = function () {
