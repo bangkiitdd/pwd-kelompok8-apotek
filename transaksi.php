@@ -36,10 +36,13 @@ include 'includes/header.php';
         <th>Stok</th>
         <th>Jumlah</th>
         <th>Subtotal</th>
+        <th>Aksi</th>
       </tr>
     </thead>
     <tbody id="body-item"></tbody>
   </table>
+  
+  <p><button type="button" class="btn btn-sukses" onclick="tambahBaris()">+ Tambah Item</button></p>
 
   <button type="submit" name="simpan" class="btn btn-utama">Simpan Transaksi</button>
   <a href="riwayat.php" class="btn btn-bahaya">Batal</a>

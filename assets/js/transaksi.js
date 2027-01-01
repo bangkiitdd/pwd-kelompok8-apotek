@@ -17,7 +17,7 @@ function cariObat(id) {
   return null;
 }
 
-// ----- Langkah 3: baris item obat (tambah/hapus menyusul di commit 3) -----
+// ----- Langkah 4: tambah & hapus baris item -----
 function isiOpsi(select, idTerpilih) {
   var kosong = document.createElement("option");
   kosong.value = "";
@@ -46,10 +46,17 @@ function tambahBaris(idObat, jumlah) {
     '<td class="harga">Rp 0</td>' +
     '<td class="stok">-</td>' +
     '<td><input type="number" name="jumlah[]" class="input-jumlah" min="1" value="' + (jumlah || 1) + '" oninput="hitungTotal()"></td>' +
-    '<td class="subtotal">Rp 0</td>';
+    '<td class="subtotal">Rp 0</td>' +
+    '<td><button type="button" class="btn btn-bahaya" onclick="hapusBaris(this)">Hapus</button></td>';
 
   isiOpsi(tr.querySelector(".pilih-obat"), idObat);
   document.getElementById("body-item").appendChild(tr);
+  hitungTotal();
+}
+
+function hapusBaris(tombol) {
+  var tr = tombol.parentNode.parentNode;
+  tr.parentNode.removeChild(tr);
   hitungTotal();
 }
 
