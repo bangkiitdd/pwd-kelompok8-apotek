@@ -1,8 +1,10 @@
 <?php 
 include 'cek_login.php'; 
 include 'config/koneksi.php'; 
-
-// id_obat dari URL (saat membuka form) atau dari form (saat menyimpan) 
+include 'includes/fungsi_obat.php'; 
+ 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); 
+ 
 $id_obat = (int)($_POST['id_obat'] ?? $_GET['id_obat'] ?? 0); 
 
 // ===== Ambil data obat lama ===== 
@@ -16,8 +18,9 @@ if (!$obat) {
     $_SESSION['flash'] = ['tipe' => 'gagal', 'teks' => 'Data obat tidak ditemukan.']; 
     header("Location: obat.php"); 
     exit; 
-}
+} 
 
+$error = ""; 
 $data  = [ 
     'kode_obat'  => $obat['kode_obat'], 
     'nama_obat'  => $obat['nama_obat'], 
@@ -26,6 +29,40 @@ $data  = [
     'harga_jual' => (string)round($obat['harga_jual']), 
     'stok'       => (string)$obat['stok'], 
 ]; 
+
+if (isset($_POST['simpan'])) { 
+    foreach ($data as $kolom => $nilai) { 
+        $data[$kolom] = trim($_POST[$kolom] ?? ''); 
+    } 
+
+    $error = validasi_obat($data); 
+
+    if ($error == "") { 
+        try { 
+            $stmt = mysqli_prepare($koneksi, "UPDATE obat SET kode_obat = ?, 
+               nama_obat = ?, satuan = ?, kategori = ?, harga_jual = ?, stok = ? WHERE id_obat = ?"); 
+            $harga = (int)$data['harga_jual']; 
+            $stok  = (int)$data['stok']; 
+            mysqli_stmt_bind_param($stmt, "ssssiii", $data['kode_obat'], 
+               $data['nama_obat'], $data['satuan'], $data['kategori'], $harga, $stok, $id_obat); 
+            mysqli_stmt_execute($stmt); 
+
+            $_SESSION['flash'] = ['tipe' => 'sukses', 'teks' => 'Data obat "' 
+               . $data['nama_obat'] . '" berhasil diubah.']; 
+            header("Location: obat.php"); 
+            exit; 
+
+        } catch (mysqli_sql_exception $e) { 
+            if ($e->getCode() == 1062) { 
+                $error = "Kode obat \"" . $data['kode_obat'] . "\" sudah dipakai obat lain."; 
+            } else { 
+                $_SESSION['flash'] = ['tipe' => 'gagal', 'teks' => 'Gagal mengubah data obat. Silakan coba lagi.']; 
+                header("Location: obat.php"); 
+                exit; 
+            } 
+        } 
+    } 
+}
 
 $judul = "Ubah Obat"; 
 include 'includes/header.php'; 
@@ -42,7 +79,12 @@ include 'includes/header.php';
 <body>
     <h2>Ubah Data Obat</h2> 
 
-    <form method="POST" action="" class="form-obat"> 
+    <?php if ($error != ""): ?> 
+        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div> 
+    <?php endif; ?> 
+
+    <div id="pesan-js" class="alert alert-error" style="display:none;"></div>
+   <form method="POST" action="" class="form-obat" novalidate onsubmit="return validasiFormObat()">
         <input type="hidden" name="id_obat" value="<?= $id_obat ?>"> 
         
         <label for="kode_obat">Kode Obat</label> 
@@ -76,8 +118,8 @@ include 'includes/header.php';
                 <label for="stok">Stok</label> 
                 <input type="number" id="stok" name="stok" min="0" step="1" 
                        value="<?= htmlspecialchars($data['stok']) ?>"> 
-        </div>
-    </div> 
+            </div>
+        </div> 
 
     <div class="tombol"> 
         <button type="submit" name="simpan" class="btn btn-utama">Simpan Perubahan</button> 
@@ -85,6 +127,7 @@ include 'includes/header.php';
     </div> 
 </form> 
 
+<script src="assets/js/obat.js"></script> 
 <?php include 'includes/footer.php'; ?>
 
 </body>
