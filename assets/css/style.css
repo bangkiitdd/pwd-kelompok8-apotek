@@ -153,3 +153,43 @@ input:focus, select:focus, textarea:focus {
 }
 .kotak-login h2 { margin: 0; text-align: center; color: var(--warna-gelap); }
 .kotak-login .sub { text-align: center; color: #6b7280; margin-bottom: 15px; }
+
+/* =========================================
+   RESPONSIF (layar tablet & HP)
+   ========================================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 15px;
+  }
+  .navbar .menu {
+    flex-direction: column;
+    width: 100%;
+  }
+  .navbar .menu a { display: block; }
+
+  .container {
+    margin: 15px 10px;
+    padding: 15px;
+  }
+  .kartu { min-width: 100%; }
+
+  /* tabel bisa digeser ke samping di layar kecil */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .kotak-login {
+    width: 92%;
+    padding: 20px;
+  }
+  .btn {
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+}
