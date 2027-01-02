@@ -62,7 +62,9 @@ include 'includes/header.php';
                         <td class="kolom-angka <?= $row['stok'] <= 10 ? 'stok-menipis' : '' ?>"><?= $row['stok'] ?></td> 
                         <td class="aksi"> 
                             <a href="edit_obat.php?id_obat=<?= $row['id_obat'] ?>" class="btn btn-ubah btn-kecil">Ubah</a> 
-                            <form method="POST" action="hapus_obat.php" class="form-inline"> 
+                            <form method="POST" action="hapus_obat.php" class="form-inline"
+                                data-nama="<?= htmlspecialchars($row['nama_obat'], ENT_QUOTES) ?>" 
+                                onsubmit="return konfirmasiHapus(this)">
                                 <input type="hidden" name="id_obat" value="<?= $row['id_obat'] ?>"> 
                                 <button type="submit" class="btn btn-bahaya btn-kecil">Hapus</button> 
                             </form> 
@@ -72,7 +74,8 @@ include 'includes/header.php';
             <?php endif; ?> 
         </tbody> 
     </table> 
-
+    
+    <script src="assets/js/obat.js"></script> 
     <?php include 'includes/footer.php'; ?>
 </body>
 </html>

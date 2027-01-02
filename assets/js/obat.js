@@ -10,7 +10,7 @@ function tampilPesan(teks, idKolom) {
   if (idKolom) { 
     document.getElementById(idKolom).focus(); 
   } 
-  return false; // batalkan pengiriman form 
+  return false;
 } 
 
 function validasiFormObat() { 
@@ -44,5 +44,11 @@ if (!/^\d+$/.test(stok)) {
 }
 
   document.getElementById("pesan-js").style.display = "none"; 
-  return true; // lanjut kirim form 
+  return true;
+}
+
+// ----- Konfirmasi sebelum menghapus obat ----- 
+function konfirmasiHapus(form) { 
+    var nama = form.getAttribute("data-nama"); 
+    return confirm('Yakin ingin menghapus obat "' + nama + '"?\nData yang sudah dihapus tidak dapat dikembalikan.'); 
 }
