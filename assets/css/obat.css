@@ -1,0 +1,46 @@
+/* ========================================= 
+STYLE KHUSUS DATA MASTER OBAT
+========================================= */ 
+
+/* ---- Toolbar di atas tabel ---- */ 
+.toolbar { 
+display: flex; 
+justify-content: space-between; 
+align-items: center; 
+flex-wrap: wrap; 
+gap: 10px; 
+margin: 15px 0 5px; 
+} 
+.info-jumlah { font-size: 14px; color: #6b7280; } 
+
+/* ---- Tabel data master ---- */ 
+.tabel-master th { white-space: nowrap; } 
+.tabel-master .kolom-angka { text-align: right; } 
+.tabel-master .aksi { white-space: nowrap; } 
+.tabel-master tbody tr:hover { background: var(--warna-terang); } 
+.stok-menipis { color: var(--warna-bahaya); font-weight: bold; } 
+
+/* ---- Tombol aksi (Tambah, Ubah, Hapus) ---- */ 
+.btn-kecil { padding: 5px 10px; font-size: 13px; } 
+.btn-ubah  { background: #d97706; } 
+.btn-ubah:hover   { background: #b45309; } 
+.btn-bahaya:hover { background: #b91c1c; } 
+.btn-sukses:hover { background: #15803d; } 
+.btn-abu   { background: #6b7280; } 
+.btn-abu:hover    { background: #4b5563; } 
+.form-inline { display: inline; margin: 0; } 
+
+/* ---- Form input obat ---- */ 
+.form-obat { max-width: 560px; } 
+.form-obat .baris-dua { 
+display: grid; 
+grid-template-columns: 1fr 1fr; 
+gap: 15px; 
+} 
+.form-obat .tombol { margin-top: 22px; } 
+
+/* ---- Layar kecil ---- */ 
+@media (max-width: 480px) { 
+.form-obat .baris-dua { grid-template-columns: 1fr; gap: 0; } 
+.tabel-master .btn { width: auto; margin-bottom: 0; } 
+}
